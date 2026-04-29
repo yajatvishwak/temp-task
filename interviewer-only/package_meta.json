@@ -1,0 +1,23 @@
+{
+  "module_pkg": "decidr_app",
+  "synth_mode": "llm",
+  "files_written": 9,
+  "exercise_capabilities": [
+    "Reactive Decision Store",
+    "Weighted Scoring Engine",
+    "AI Debate API",
+    "Data Export Utility"
+  ],
+  "exercise_capability_ids": [
+    "core_state_management",
+    "matrix_calculation_logic",
+    "api_integration_debate",
+    "persistence_layer_export"
+  ],
+  "exercise_status_counts": {
+    "complete": 1,
+    "partial": 1,
+    "absent": 2
+  },
+  "exercise_test_summary": "The test suite uses Vitest for unit and component testing. 'tests/matrix.test.ts' covers the scoring logic; expect failures in the weighted calculation tests until the bug is fixed. 'tests/api.test.ts' covers the SvelteKit server routes; expect failures on empty payload validation."
+}

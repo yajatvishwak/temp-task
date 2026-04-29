@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source_summary": {
+    "file_count": 117,
+    "approx_code_files": 27
+  },
+  "stack": {
+    "primary_languages": [
+      "javascript",
+      "python"
+    ],
+    "package_managers": [
+      "npm"
+    ],
+    "frameworks": [
+      "nextjs"
+    ],
+    "test_runners": [],
+    "ci_presence": false,
+    "docker_presence": false,
+    "monorepo_hint": false
+  },
+  "architecture": {
+    "style_hints": [
+      "layered"
+    ],
+    "async_entrypoints": false,
+    "persistence_abstraction": "unknown",
+    "integration_kinds": [
+      "none"
+    ]
+  },
+  "quality": {
+    "linter_hints": [],
+    "formatter_hints": [],
+    "test_dir_patterns": []
+  },
+  "synthetic_domain": "catalog",
+  "template_id": "python_fastapi_default",
+  "notes": [
+    "Fingerprint is derived from public structural signals only.",
+    "Synthetic output uses a canonical layout; it does not mirror source tree shape."
+  ]
+}

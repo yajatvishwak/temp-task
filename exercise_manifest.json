@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "package_name": "decidr_app",
+  "capabilities": [
+    {
+      "id": "core_state_management",
+      "title": "Reactive Decision Store",
+      "synopsis": "Implement the foundational reactive state for the decision matrix using Svelte 5 runes. This includes adding and removing options and criteria.",
+      "status": "complete",
+      "task_kind": "none",
+      "known_bug_hint": null
+    },
+    {
+      "id": "matrix_calculation_logic",
+      "title": "Weighted Scoring Engine",
+      "synopsis": "Implement the logic to calculate scores for each option based on criteria weights and individual ratings.",
+      "status": "partial",
+      "task_kind": "debug",
+      "known_bug_hint": "The weighted score calculation in the utility function might be using the raw value instead of the normalized weight, or vice versa."
+    },
+    {
+      "id": "api_integration_debate",
+      "title": "AI Debate API",
+      "synopsis": "Connect the frontend to a mock AI backend that generates 'pros' and 'cons' for a specific decision option.",
+      "status": "absent",
+      "task_kind": "implement",
+      "known_bug_hint": null
+    },
+    {
+      "id": "persistence_layer_export",
+      "title": "Data Export Utility",
+      "synopsis": "Implement a feature to export the current decision matrix as a JSON file and trigger a browser download.",
+      "status": "absent",
+      "task_kind": "implement",
+      "known_bug_hint": null
+    }
+  ],
+  "test_summary": "The test suite uses Vitest for unit and component testing. 'tests/matrix.test.ts' covers the scoring logic; expect failures in the weighted calculation tests until the bug is fixed. 'tests/api.test.ts' covers the SvelteKit server routes; expect failures on empty payload validation.",
+  "status_counts": {
+    "complete": 1,
+    "partial": 1,
+    "absent": 2
+  }
+}

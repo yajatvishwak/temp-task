@@ -1,0 +1,33 @@
+{
+  "fingerprint_version": 1,
+  "template_id": "python_fastapi_default",
+  "synthetic_domain": "catalog",
+  "corpus_crc": "c7897844",
+  "stack": {
+    "primary_languages": [
+      "javascript",
+      "python"
+    ],
+    "package_managers": [
+      "npm"
+    ],
+    "frameworks": [
+      "nextjs"
+    ],
+    "test_runners": [],
+    "ci_presence": false,
+    "docker_presence": false,
+    "monorepo_hint": false
+  },
+  "architecture": {
+    "style_hints": [
+      "layered"
+    ],
+    "async_entrypoints": false,
+    "persistence_abstraction": "unknown",
+    "integration_kinds": [
+      "none"
+    ]
+  },
+  "interviewer_pack": "llm"
+}

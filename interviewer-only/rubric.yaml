@@ -1,0 +1,67 @@
+scale: '0-4 (0: Incomplete/Broken, 2: Solid/Functional, 4: Exceptional/Polished)'
+how_to_use: Evaluate the candidate's submission by first running the provided Vitest
+  suite. Once tests pass, perform a code review focusing on the logic in the scoring
+  engine and the cleanliness of the Svelte 5 state management. Use the rubric dimensions
+  to categorize the quality of the implementation across the core tasks.
+dimensions:
+- name: scoring_logic_accuracy
+  anchors:
+    '0': Logic is incorrect (e.g., still ignores weights or uses wrong mathematical
+      operator). Does not handle missing ratings, leading to NaN.
+    '2': Correctly implements (rating * weight) summation. Handles basic cases defined
+      in tests.
+    '4': Implements logic robustly. Perhaps uses .reduce() for clarity and ensures
+      default values for missing ratings are handled gracefully.
+  reviewer_focus: src/lib/utils.ts
+- name: api_resilience
+  anchors:
+    '0': No validation added; API returns 500 or 200 for empty strings. Test 'returns
+      400 error for empty option name' still fails.
+    '2': Validation added. Returns a 400 status code with a JSON error message when
+      optionName is missing or empty.
+    '4': Comprehensive validation. Checks for whitespace-only strings and uses proper
+      SvelteKit error utilities or helper functions.
+  reviewer_focus: src/routes/api/debate/+server.ts
+- name: persistence_implementation
+  anchors:
+    '0': Function remains empty or only contains a console.log. No file download occurs.
+    '2': Successfully creates a Blob from the store state and triggers a download
+      using a temporary anchor element. JSON structure is valid.
+    '4': Clean implementation. Includes proper MIME types, cleans up ObjectURLs to
+      prevent memory leaks, and formats the JSON for readability (indentation).
+  reviewer_focus: src/lib/stores/matrix.svelte.ts
+- name: typescript_fluency
+  anchors:
+    '0': Uses 'any' to bypass compiler errors. Ignores existing interfaces in src/lib/types.ts.
+    '2': Code is type-safe. Uses existing interfaces correctly. No new 'any' types
+      introduced.
+    '4': Leverages TypeScript to improve the implementation, perhaps by defining a
+      specific ExportData type or using Zod for API validation.
+  reviewer_focus: Overall project type safety
+context:
+  template_id: python_fastapi_default
+  fingerprint_stack:
+    primary_languages:
+    - javascript
+    - python
+    package_managers:
+    - npm
+    frameworks:
+    - nextjs
+    test_runners: []
+    ci_presence: false
+    docker_presence: false
+    monorepo_hint: false
+  fingerprint_architecture:
+    style_hints:
+    - layered
+    async_entrypoints: false
+    persistence_abstraction: unknown
+    integration_kinds:
+    - none
+red_flags:
+- Hardcoding IDs or values that should be dynamic.
+- Mutating state outside of the Svelte rune system in a way that breaks reactivity.
+- Leaving 'TODO' comments or debug console.logs in the final submission.
+- Failing to handle the asynchronous nature of the API request/response.
+- Sensitive data or logic exposed in client-side code that should be server-side.

@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "max_shingle_overlap": 0.0,
+  "worst_file": null,
+  "max_embedding_similarity": 0.8986102794462839,
+  "worst_embedding_file": "src/lib/types.ts",
+  "embedding_model": "openai/text-embedding-3-small",
+  "embedding_source_chunks": 41,
+  "secret_hits": [],
+  "messages": []
+}
